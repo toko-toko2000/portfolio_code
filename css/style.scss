@@ -1,0 +1,1209 @@
+@charset "utf-8";
+
+
+/*----------declaration----------*/
+
+/*variable*/
+$color-text: #000000;
+$color-main: #192F60;
+$color-accent: #6C2735;
+$color-image: #d9d9d9;
+$breakpoints: (
+    "tablet": "(640px <= width)",
+    "desktop": "(700px <= width)",
+    "full": "(1200px <= width)",
+    ) !default;
+
+@mixin m-query($breakpoint) {
+    @media #{map-get($breakpoints, $breakpoint)} {
+        @content;
+    }
+}
+
+/*@mixin*/
+@mixin m-inner($w: 90%, $mw: 1200px) {
+    width: $w;
+    max-width: $mw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@mixin m-flex($a: center, $j: space-between) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: $j;
+    align-items: $a;
+}
+
+@function f-rem($value) {
+    @return ($value/16)+rem;
+}
+
+
+/*----------module----------*/
+
+/*card*/
+.card {
+    margin-bottom: (100em/16
+    );
+padding: (40em/16);
+background-color: #ffffff;
+
+@include m-query(full) {
+    margin-bottom: (200em/16);
+}
+
+img {
+    margin-bottom: (50em/16);
+    width: 100%;
+    background-color: $color-image;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    transition-duration: .6s;
+}
+
+img:hover {
+    transform: scale(0.9);
+}
+
+&__text {
+    margin-bottom: (70em/16);
+
+    p {
+        text-align: center;
+    }
+
+    p:last-child {
+        margin-top: (15em/16);
+    }
+}
+
+&__title {
+    font-size: f-rem(50);
+    font-weight: 600;
+    line-height: (60/50);
+    text-align: center;
+
+    @include m-query(desktop) {
+        font-size: f-rem(90);
+        line-height: (108/90);
+    }
+}
+}
+
+.detail {
+    margin-bottom: (10em/14);
+
+    dt {
+        @include m-query(desktop) {
+            @include m-flex();
+        }
+
+        span {
+            display: none;
+
+            @include m-query(desktop) {
+                display: block;
+            }
+        }
+    }
+
+    a:hover {
+        width: fit-content;
+        color: $color-accent;
+        border-bottom: solid $color-accent 1px;
+        transition: .3s;
+    }
+}
+
+/*unit*/
+.unit {
+    margin-top: (50em/14);
+
+    @include m-query(desktop) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    img,
+    video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 10/6;
+        object-fit: cover;
+    }
+
+    &__image {
+        img {
+            margin-bottom: (30em/14);
+        }
+    }
+
+    &__text {
+        margin-top: (5em/14);
+
+        @include m-query(desktop) {
+            margin-top: 0;
+        }
+    }
+
+    &__name {
+        margin-top: (20em/14);
+        @include m-flex(center, left);
+
+        h1 {
+            font-size: f-rem(20);
+            font-weight: 600;
+            line-height: (24/20);
+
+            @include m-query(desktop) {
+                font-size: f-rem(30);
+                line-height: (36/30);
+            }
+        }
+
+        p {
+            font-size: f-rem(12);
+            line-height: (14.4/12);
+
+            @include m-query(desktop) {
+                font-size: f-rem(14);
+                line-height: (16.8/14);
+            }
+        }
+    }
+
+    &__content {
+        p {
+            margin-top: (10em/14);
+        }
+    }
+
+    &__apuri {
+        text-align: center;
+
+        img {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+
+            @include m-query(desktop) {
+                width: 400px;
+                height: 400px;
+            }
+        }
+    }
+}
+
+.unit.notop {
+    margin-top: 0;
+}
+
+/*skil*/
+.skil {
+    margin-bottom: (30em/14);
+
+    @include m-query(desktop) {
+        margin-bottom: 0;
+    }
+
+    &__text {
+        text-align: center;
+    }
+
+    &__img {
+        @include m-flex(center, center);
+
+        img {
+            margin: (10em/16) (5em/16) 0;
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+    }
+}
+
+
+/*----------common----------*/
+
+/*header*/
+.header {
+    margin: (20em/16) 0;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+
+    &__inner {
+        @include m-inner();
+        @include m-flex();
+    }
+
+    &__logo {
+        font-size: f-rem(27);
+        font-weight: 600;
+        line-height: (32.4/27);
+
+        @include m-query(desktop) {
+            font-size: f-rem(36);
+            line-height: (43.2/36);
+        }
+    }
+}
+
+/*nav*/
+.nav {
+    &__list {
+        @include m-flex();
+    }
+
+    &__item {
+        margin-left: (20em/14);
+        list-style-type: none;
+        font-size: f-rem(14);
+        font-weight: 600;
+        line-height: (19.6/14);
+    }
+
+    &__item:hover {
+        color: $color-accent;
+        border-bottom: solid $color-accent 1px;
+        transition: .3s;
+    }
+
+    &__active {
+        color: $color-accent;
+        border-bottom: solid $color-accent 1px;
+    }
+}
+
+/*footer*/
+.footer {
+    background-color: #ffffff;
+    font-size: f-rem(14);
+    line-height: (16.8/14);
+
+    &__rectangle {
+        img {
+            margin-bottom: (20em/16);
+            display: block;
+            width: 100vw;
+            height: 20px;
+            object-fit: cover;
+
+            @include m-query(desktop) {
+                margin-bottom: (40em/16);
+            }
+        }
+    }
+
+    &__inner {
+        @include m-inner();
+    }
+
+    &__text {
+        @include m-flex(flex-start, left);
+    }
+
+    &__copy {
+        margin: (50em/14) (50em/14) 0 0;
+        display: inline-block;
+
+        @include m-query(desktop) {
+            margin: (100em/16) (100em/16) 0 0;
+        }
+    }
+
+    &__nav {
+        margin-top: (50em/14);
+
+        @include m-query(desktop) {
+            margin-top: (100em/16);
+        }
+
+        i {
+            font-size: f-rem(20);
+            line-height: (24/20);
+
+            @include m-query(desktop) {
+                font-size: f-rem(30);
+                line-height: (36/30);
+            }
+        }
+    }
+
+    &__item {
+        margin-bottom: (50em/14);
+        font-weight: 600;
+    }
+
+    &__item:hover {
+        width: fit-content;
+        color: $color-accent;
+        border-bottom: solid $color-accent 1px;
+        transition: .3s;
+    }
+
+    &__square {
+        @include m-flex(center, right);
+
+        img {
+            margin: 0 0 (45em/16) (20em/16);
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+    }
+}
+
+
+/*----------base----------*/
+
+/*mouse-stalker*/
+#mouse-stalker {
+    // display: none;
+    width: 50px;
+    height: 50px;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 9999;
+    pointer-events: none;
+    background: rgba(25, 47, 96, .6);
+    border-radius: 50%;
+    // transform: translate(0, 0);
+    transition: transform 0.3s ease-out;
+    transition: .3s;
+    transition-timing-function: ease-out;
+}
+
+#mouse-stalker.hover {
+    margin-top: (13em/13);
+    display: block;
+    width: 80px;
+    height: 80px;
+    background: rgba(108, 39, 53, 0.6);
+    font-weight: 400;
+    transition: .3s;
+    text-align: center;
+}
+
+/*body*/
+body {
+    color: $color-text;
+    background-color: #F6E5CC;
+    font-family: "Zen Old Mincho", serif;
+    font-size: f-rem(14);
+    line-height: (16.8/14);
+    letter-spacing: (50/1000);
+
+    @include m-query(desktop) {
+        font-size: f-rem(16);
+        line-height: (19.2/16);
+        letter-spacing: (50/1000);
+    }
+}
+
+/*fade-in*/
+.fade-in {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/*----------index.html----------*/
+
+/*main*/
+.main {
+    padding-top: (110em/14);
+
+    &__inner {
+        @include m-inner();
+    }
+
+    &__text {
+        margin: (30em/14) 0 (100em/14);
+        background-color: #ffffff;
+
+        @include m-query(desktop) {
+            @include m-flex(stretch, center)
+        }
+
+        p {
+            font-size: f-rem(35);
+            font-weight: 600;
+            line-height: (42/35);
+
+            @include m-query(desktop) {
+                font-size: f-rem(50);
+                line-height: (60/50);
+            }
+        }
+
+        .text1 {
+            padding: (100em/35);
+            width: 100%;
+            color: #ffffff;
+            background-color: $color-main;
+            text-align: center;
+
+            @include m-query(full) {
+                width: 50%;
+                text-align: left;
+            }
+        }
+
+        .text2 {
+            padding: (100em/35);
+            width: 100%;
+            color: $color-main;
+            background-color: #ffffff;
+            text-align: center;
+
+            @include m-query(full) {
+                width: 50%;
+                text-align: left;
+            }
+        }
+    }
+
+    &__rectangle {
+        display: none;
+
+        @include m-query(full) {
+            display: block;
+        }
+
+        img {
+            margin-top: (20em/14);
+            display: block;
+            width: 100vw;
+            height: 20px;
+            object-fit: cover;
+
+            @include m-query(desktop) {
+                margin-top: (40em/16);
+            }
+        }
+    }
+}
+
+
+/*----------charlies.html----------*/
+.charlies {
+    margin: (200em/14) 0 (150em/14);
+
+    &__inner {
+        @include m-inner();
+        background-color: #ffffff;
+    }
+
+    &__content {
+        padding: (20em/14);
+
+        @include m-query(desktop) {
+            padding: (40em/14);
+        }
+
+        dl,
+        p {
+            font-size: f-rem(14);
+            line-height: (19.6/14);
+
+            @include m-query(desktop) {
+                font-size: f-rem(16);
+                line-height: (19.2/16);
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: (20em/23);
+        font-size: f-rem(23);
+        font-weight: 600;
+        line-height: (27.6/23);
+        text-align: center;
+
+        @include m-query(desktop) {
+            font-size: f-rem(30);
+            line-height: (36/30);
+        }
+    }
+
+    &__img {
+        margin-bottom: (30em/14);
+        text-align: center;
+
+        img {
+            background-color: $color-image;
+        }
+    }
+
+    &__detail {
+        @include m-query(desktop) {
+            @include m-flex(center, flex-start);
+        }
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__subtitle {
+        margin: (50em/14) 0 (10em/14) (5em/14);
+        padding-bottom: (3em/14);
+        width: fit-content;
+        border-bottom: solid $color-image 1px;
+    }
+
+    &__subtitle.notop {
+        margin-top: 0;
+    }
+
+    &__text {
+        margin-left: (5em/14);
+    }
+
+    &__color {
+        margin-top: (10em/14);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include m-query(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+
+    &__image {
+        margin-top: (30em/14);
+
+        @include m-query(desktop) {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+
+        img:last-child {
+            margin-top: (15em/14);
+
+            @include m-query(desktop) {
+                margin-top: 0;
+            }
+        }
+    }
+
+
+    &__photo {
+        margin-top: (20em/14);
+        text-align: center;
+    }
+}
+
+
+/*----------blog.html----------*/
+.blog {
+    margin: (200em/14) 0 (150em/14);
+
+    &__inner {
+        @include m-inner();
+        background-color: #ffffff;
+    }
+
+    &__content {
+        padding: (20em/14);
+
+        @include m-query(desktop) {
+            padding: (40em/16);
+        }
+
+        dl,
+        p {
+            font-size: f-rem(14);
+            line-height: (19.6/14);
+
+            @include m-query(desktop) {
+                font-size: f-rem(16);
+                line-height: (19.2/16);
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: (20em/23);
+        font-size: f-rem(23);
+        font-weight: 600;
+        line-height: (27.6/23);
+        text-align: center;
+
+        @include m-query(desktop) {
+            font-size: f-rem(30);
+            line-height: (36/30);
+        }
+    }
+
+    &__img {
+        margin-bottom: (30em/14);
+        text-align: center;
+
+        img {
+            background-color: $color-image;
+        }
+    }
+
+    &__detail {
+        @include m-query(desktop) {
+            @include m-flex(center, flex-start);
+        }
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__subtitle {
+        margin: (50em/14) 0 (10em/14) (5em/14);
+        padding-bottom: (3em/14);
+        width: fit-content;
+        border-bottom: solid $color-image 1px;
+    }
+
+    &__subtitle.notop {
+        margin-top: 0;
+    }
+
+    &__text {
+        margin-left: (5em/14);
+    }
+
+    &__color {
+        margin-top: (10em/14);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include m-query(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+
+    &__image {
+        margin-top: (30em/14);
+
+        @include m-query(desktop) {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        img {
+            margin-bottom: (30em/14);
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+}
+
+
+/*----------wafu.html----------*/
+.wafu {
+    margin: (200em/14) 0 (150em/14);
+
+    &__inner {
+        @include m-inner();
+        background-color: #ffffff;
+    }
+
+    &__content {
+        padding: (20em/14);
+
+        @include m-query(desktop) {
+            padding: (40em/16);
+        }
+
+        dl,
+        p {
+            font-size: f-rem(14);
+            line-height: (19.6/14);
+
+            @include m-query(desktop) {
+                font-size: f-rem(16);
+                line-height: (19.2/16);
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: (20em/23);
+        font-size: f-rem(23);
+        font-weight: 600;
+        line-height: (27.6/23);
+        text-align: center;
+
+        @include m-query(desktop) {
+            font-size: f-rem(30);
+            line-height: (36/30);
+        }
+    }
+
+    &__img {
+        margin-bottom: (30em/14);
+        text-align: center;
+
+        img {
+            background-color: $color-image;
+        }
+    }
+
+    &__detail {
+        @include m-query(desktop) {
+            @include m-flex(center, flex-start);
+        }
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__subtitle {
+        margin: (50em/14) 0 (10em/14) (5em/14);
+        padding-bottom: (3em/14);
+        width: fit-content;
+        border-bottom: solid $color-image 1px;
+    }
+
+    &__subtitle.notop {
+        margin-top: 0;
+    }
+
+    &__text {
+        margin-left: (5em/14);
+    }
+
+    &__specification {
+        border: solid $color-image 1px;
+    }
+
+    &__color {
+        margin-top: (10em/14);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include m-query(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+
+    &__image {
+        margin-top: (30em/14);
+
+        @include m-query(desktop) {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+
+        img:last-child {
+            margin-top: (15em/14);
+
+            @include m-query(desktop) {
+                margin-top: 0;
+            }
+        }
+    }
+}
+
+/*----------manga.html----------*/
+.manga {
+    margin: (200em/14) 0 (150em/14);
+
+    &__inner {
+        @include m-inner();
+        background-color: #ffffff;
+    }
+
+    &__content {
+        padding: (20em/14);
+
+        @include m-query(desktop) {
+            padding: (40em/16);
+        }
+
+        dl,
+        p {
+            font-size: f-rem(14);
+            line-height: (19.6/14);
+
+            @include m-query(desktop) {
+                font-size: f-rem(16);
+                line-height: (19.2/16);
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: (20em/23);
+        font-size: f-rem(23);
+        font-weight: 600;
+        line-height: (27.6/23);
+        text-align: center;
+
+        @include m-query(desktop) {
+            font-size: f-rem(30);
+            line-height: (36/30);
+        }
+    }
+
+    &__img {
+        margin-bottom: (30em/14);
+        text-align: center;
+
+        img {
+            background-color: $color-image;
+        }
+    }
+
+    &__detail {
+        @include m-query(desktop) {
+            @include m-flex(center, flex-start);
+        }
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__subtitle {
+        margin: (50em/14) 0 (10em/14) (5em/14);
+        padding-bottom: (3em/14);
+        width: fit-content;
+        border-bottom: solid $color-image 1px;
+    }
+
+    &__subtitle.notop {
+        margin-top: 0;
+    }
+
+    &__text {
+        margin-left: (5em/14);
+    }
+
+    &__color {
+        margin-top: (10em/14);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include m-query(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+
+    &__persona {
+        margin-top: (10em/14);
+        border: solid $color-image 1px;
+    }
+
+    &__specification {
+        border: solid $color-image 1px;
+    }
+
+    &__video {
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+        }
+    }
+}
+
+
+/*----------portfolio.html----------*/
+.portfolio {
+    margin: (200em/14) 0 (150em/14);
+
+    &__inner {
+        @include m-inner();
+        background-color: #ffffff;
+    }
+
+    &__content {
+        padding: (20em/14);
+
+        @include m-query(desktop) {
+            padding: (40em/14);
+        }
+
+        dl,
+        p {
+            font-size: f-rem(14);
+            line-height: (19.6/14);
+
+            @include m-query(desktop) {
+                font-size: f-rem(16);
+                line-height: (19.2/16);
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: (20em/23);
+        font-size: f-rem(23);
+        font-weight: 600;
+        line-height: (27.6/23);
+        text-align: center;
+
+        @include m-query(desktop) {
+            font-size: f-rem(30);
+            line-height: (36/30);
+        }
+    }
+
+    &__img {
+        margin-bottom: (30em/14);
+        text-align: center;
+
+        img {
+            background-color: $color-image;
+        }
+    }
+
+    &__detail {
+        @include m-query(desktop) {
+            @include m-flex(center, flex-start);
+        }
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__subtitle {
+        margin: (50em/14) 0 (10em/14) (5em/14);
+        padding-bottom: (3em/14);
+        width: fit-content;
+        border-bottom: solid $color-image 1px;
+    }
+
+    &__subtitle.notop {
+        margin-top: 0;
+    }
+
+    &__text {
+        margin-left: (5em/14);
+    }
+
+    &__color {
+        margin-top: (10em/14);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include m-query(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+
+    &__image {
+        margin-top: (30em/14);
+
+        @include m-query(desktop) {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        img {
+            margin-top: (30em/14);
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            border: solid $color-image 1px;
+
+            @include m-query(desktop) {
+                margin-top: 0;
+            }
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            border: solid $color-image 1px;
+        }
+    }
+
+    &__unit {
+        img {
+            border: solid $color-image 1px;
+        }
+    }
+}
+
+
+/*----------about.html----------*/
+.about {
+    margin: (200em/14) 0 (150em/14);
+
+    &__inner {
+        @include m-inner();
+        background-color: #ffffff;
+    }
+
+    &__content {
+        padding: (20em/14);
+
+        @include m-query(desktop) {
+            padding: (40em/16);
+        }
+
+        p {
+            font-size: f-rem(14);
+            line-height: (19.6/14);
+
+            @include m-query(desktop) {
+                font-size: f-rem(16);
+                line-height: (19.2/16);
+            }
+        }
+    }
+
+    &__title {
+        margin: (70em/20) 0 (15em/20);
+        padding: (5em/20);
+        font-size: f-rem(20);
+        line-height: (24/20);
+        border: double $color-image 4px;
+    }
+
+    &__subtitle {
+        margin: (15em/14) 0 (10em/14) (5em/14);
+        padding-bottom: (3em/14);
+        width: fit-content;
+        border-bottom: solid $color-image 1px;
+    }
+
+    &__text {
+        margin-left: (5em/14);
+    }
+
+    &__skil {
+        margin: (30em/14) 0 (50em/14);
+
+        @include m-query(desktop) {
+            @include m-flex(center, space-around);
+        }
+    }
+
+    &__info {
+        p {
+            font-size: f-rem(20);
+            font-weight: 600;
+            line-height: (24/20);
+
+            @include m-query(desktop) {
+                font-size: f-rem(30);
+                line-height: (36/30);
+            }
+        }
+    }
+}
